@@ -10,6 +10,7 @@ Public corporate sourcing website for **Pomerol International Trade (Zhuhai) Co.
 - China sourcing services: https://pomerol.trade/services/
 - China sourcing agent: https://pomerol.trade/china-sourcing-agent/
 - Buyer guides: https://pomerol.trade/resources/guides/
+- Free buyer tools: https://pomerol.trade/tools/
 - Case library: https://pomerol.trade/cases/
 - HTML site directory: https://pomerol.trade/sitemap/
 - XML sitemap: https://pomerol.trade/sitemap.xml

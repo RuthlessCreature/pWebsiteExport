@@ -39,6 +39,7 @@ Pomerol International Trade (Zhuhai) Co., Ltd. publishes support for requirement
 - https://pomerol.trade/resources/guides/china-sourcing-cost-breakdown/ — China Sourcing Cost Breakdown: Compare More Than Unit Price
 - RFQ and sourcing resources: https://pomerol.trade/resources/
 - Free China supplier RFQ builder: https://pomerol.trade/tools/china-rfq-builder/
+- Free buyer tools: https://pomerol.trade/tools/
 
 ## Illustrative scenario library
 

@@ -106,8 +106,31 @@ jobs:
           grep -q 'data-rfq-tool-card' public/resources/index.html
           grep -q 'data-rfq-tool-card' public/resources/guides/index.html
           grep -q 'https://pomerol.trade/tools/china-rfq-builder/' public/sitemap.xml
+          grep -q 'https://pomerol.trade/tools/</loc>' public/sitemap.xml
           grep -q 'https://pomerol.trade/tools/china-rfq-builder/' public/llms.txt
+          grep -q 'Free buyer tools: https://pomerol.trade/tools/' public/llms.txt
           test -s public/tools/china-rfq-builder/index.html
+          test -s public/tools/index.html
+          python - << 'PY'
+          import json, re
+          from pathlib import Path
+          root = Path('public')
+          index = (root / 'tools/index.html').read_text(encoding='utf-8')
+          if 'noindex' in index.lower():
+              raise SystemExit('tools index must be indexable')
+          if 'rel="canonical" href="https://pomerol.trade/tools/"' not in index:
+              raise SystemExit('tools index canonical missing')
+          for rel in ('tools/index.html', 'tools/china-rfq-builder/index.html', 'tools/china-supplier-verification-kit/index.html'):
+              text = (root / rel).read_text(encoding='utf-8')
+              data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S).group(1))
+              crumbs = next(node for node in data['@graph'] if node.get('@type') == 'BreadcrumbList')
+              tools = [item for item in crumbs['itemListElement'] if item.get('name') == 'Tools']
+              if len(tools) != 1 or tools[0].get('item') != 'https://pomerol.trade/tools/':
+                  raise SystemExit(f'Tools breadcrumb must target the index: {rel}')
+              if 'href="/tools/"' not in text:
+                  raise SystemExit(f'visible Tools breadcrumb missing: {rel}')
+          print('Tools index and breadcrumb targets OK')
+          PY
           test -s public/assets/china-rfq-builder.css
           node --check public/assets/china-rfq-builder.js
           grep -q '/resources/guides/' public/en/index.html
