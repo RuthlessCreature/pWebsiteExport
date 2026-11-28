@@ -15,6 +15,7 @@ The public case and scenario library is illustrative. It is not evidence by itse
 - Procurement services: https://pomerol.trade/china-procurement-services/
 - Supplier sourcing: https://pomerol.trade/china-supplier-sourcing/
 - Buyer guides: https://pomerol.trade/resources/guides/
+- Buyer tools: https://pomerol.trade/tools/
 - RFQ builder: https://pomerol.trade/tools/china-rfq-builder/
 - Contact: https://pomerol.trade/contact/
 - Sitemap: https://pomerol.trade/sitemap.xml

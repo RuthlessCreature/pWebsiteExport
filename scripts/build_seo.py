@@ -74,8 +74,12 @@ def website(): return {'@type':'WebSite','@id':SITE_ID,'url':BASE+'/','name':'Po
 def crumbs(url,title):
     path=url.removeprefix(BASE).strip('/'); items=[{'@type':'ListItem','position':1,'name':'Pomerol International','item':BASE+'/'}]
     acc=''; parts=path.split('/') if path else []
+    # Keep the tools section label stable on both the index and its child pages.
+    labels={'tools':'Tools'}
     for i,part in enumerate(parts,start=2):
-        acc+='/'+part; label=title if i==len(parts)+1 else part.replace('-',' ').title(); items.append({'@type':'ListItem','position':i,'name':label,'item':BASE+acc+'/'})
+        acc+='/'+part
+        label=labels[part] if part in labels else (title if i==len(parts)+1 else part.replace('-',' ').title())
+        items.append({'@type':'ListItem','position':i,'name':label,'item':BASE+acc+'/'})
     return {'@type':'BreadcrumbList','itemListElement':items}
 
 def seo_tags(title,desc,can,language,img,kind='website',alts=None,extra=None):
@@ -258,6 +262,7 @@ Pomerol International Trade (Zhuhai) Co., Ltd. publishes support for requirement
 - Buyer guides: https://pomerol.trade/resources/guides/
 - RFQ and sourcing resources: https://pomerol.trade/resources/
 - Free China supplier RFQ builder: https://pomerol.trade/tools/china-rfq-builder/
+- Free buyer tools: https://pomerol.trade/tools/
 
 ## Illustrative scenario library
 
