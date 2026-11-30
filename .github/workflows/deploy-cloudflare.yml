@@ -42,12 +42,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if grep -RniE 'Nicole|13923387986@163\.com|139 2338 7986|13923387986|8613923387986' public --include='*.html' --include='*.js' --include='*.xml' --include='*.txt'; then
-            echo 'Legacy contact identity remains in public source. Fix the source file instead of rewriting it during CI.' >&2
+          if grep -RniE 'abd\.yusuf\.ibrahim\.mustafa@gmail\.com|132 4269 4270|8613242694270' public --include='*.html' --include='*.js' --include='*.xml' --include='*.txt'; then
+            echo 'Previous Yusuf contact identity remains in public source.' >&2
             exit 1
           fi
-          grep -Rql 'abd.yusuf.ibrahim.mustafa@gmail.com' public --include='*.html' --include='*.js'
-          grep -Rql '132 4269 4270' public --include='*.html' --include='*.js'
+          if grep -Rnw 'Yusuf' public --include='*.html' --include='*.js' --include='*.xml' --include='*.txt'; then
+            echo 'Yusuf remains in public contact content.' >&2
+            exit 1
+          fi
+          grep -Rql '13923387986@163.com' public --include='*.html' --include='*.js'
+          grep -Rql '139 2338 7986' public --include='*.html' --include='*.js'
+          grep -Rql 'Phone / WeChat' public --include='*.html'
+          grep -Rql '电话 / 微信' public --include='*.html'
 
       - name: Build SEO pages, multilingual knowledge center and metadata
         shell: bash
@@ -73,7 +79,10 @@ jobs:
           python scripts/validate_robots.py
           python scripts/html_sitemap_smoke.py
           ! grep -RniE 'images\.pexels\.com|pexels\.com|openai|chatgpt|api\.openai\.com|fonts\.googleapis\.com|cdnjs|jsdelivr|unpkg' public --include='*.html' --include='*.css' --include='*.js'
-          ! grep -RniE 'Nicole|13923387986@163\.com|139 2338 7986|13923387986|8613923387986' public --include='*.html' --include='*.js'
+          ! grep -RniE 'abd\.yusuf\.ibrahim\.mustafa@gmail\.com|132 4269 4270|8613242694270' public --include='*.html' --include='*.js'
+          ! grep -Rnw 'Yusuf' public --include='*.html' --include='*.js'
+          grep -Rql 'Phone / WeChat' public --include='*.html'
+          grep -Rql '电话 / 微信' public --include='*.html'
           ! grep -Rni 'pwebsite-export\.nostalgia-ho\.workers\.dev' public --include='*.html' --include='*.xml' --include='*.txt'
           for f in public/en/index.html public/zh/index.html public/ja/index.html public/ru/index.html public/es/index.html public/pt/index.html public/ja/cases/index.html public/ru/cases/index.html public/es/cases/index.html public/pt/cases/index.html; do test -s "$f"; done
           node --check public/assets/site.js

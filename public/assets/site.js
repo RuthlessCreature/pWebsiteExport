@@ -1,4 +1,4 @@
-const CONTACT={name:'Yusuf',email:'abd.yusuf.ibrahim.mustafa@gmail.com',phoneDisplay:'+86 132 4269 4270',phone:'+8613242694270'};
+const CONTACT={name:'Nicole',email:'13923387986@163.com',phoneDisplay:'+86 139 2338 7986',phone:'+8613923387986',phoneLabel:'Phone / WeChat',wechat:'13923387986'};
 const SITE_LOCALES=['zh','ja','ru','es','pt'];
 
 function localizedEquivalent(path,code){
@@ -68,7 +68,7 @@ if(inquiry){
       inquiry.reset();
       if(status)status.textContent=inquiry.dataset.success||'Sent.';
     }catch(_error){
-      if(status)status.textContent=inquiry.dataset.error||'Unable to send. Please email Yusuf directly.';
+      if(status)status.textContent=inquiry.dataset.error||'Unable to send. Please email Nicole directly.';
     }finally{
       button.disabled=false;
       button.textContent=original;

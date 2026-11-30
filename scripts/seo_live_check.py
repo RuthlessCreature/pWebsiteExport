@@ -181,12 +181,12 @@ for required in (f"{BASE}/contact/", f"{BASE}/zh/contact/", f"{BASE}/sitemap.xml
     if required not in llms:
         raise RuntimeError(f"llms.txt is missing the public discovery URL {required}")
 CONTACT_LABELS = {
-    "en": ("Phone / WhatsApp:", "Direct email:", "Business email:"),
-    "zh": ("电话 / WhatsApp：", "联系邮箱：", "业务邮箱："),
-    "ja": ("電話 / WhatsApp：", "連絡用メール：", "業務用メール："),
-    "ru": ("Телефон / WhatsApp:", "Прямой email:", "Рабочий email:"),
-    "es": ("Teléfono / WhatsApp:", "Correo directo:", "Correo comercial:"),
-    "pt": ("Telefone / WhatsApp:", "E-mail direto:", "E-mail comercial:"),
+    "en": ("Phone / WeChat:", "Direct email:", "Business email:"),
+    "zh": ("电话 / 微信：", "联系邮箱：", "业务邮箱："),
+    "ja": ("電話 / WeChat：", "連絡用メール：", "業務用メール："),
+    "ru": ("Телефон / WeChat:", "Прямой email:", "Рабочий email:"),
+    "es": ("Teléfono / WeChat:", "Correo directo:", "Correo comercial:"),
+    "pt": ("Telefone / WeChat:", "E-mail direto:", "E-mail comercial:"),
 }
 
 
@@ -201,8 +201,8 @@ def verify_footer_contact_labels(document: str, locale: str, url: str) -> None:
 
     labels = CONTACT_LABELS[locale.rstrip("/").split("-", 1)[0]]
     targets = (
-        ("tel:+8613242694270", labels[0]),
-        ("mailto:abd.yusuf.ibrahim.mustafa@gmail.com", labels[1]),
+        ("tel:+8613923387986", labels[0]),
+        ("mailto:13923387986@163.com", labels[1]),
         ("mailto:contact@pomerol.trade", labels[2]),
     )
     footer = footer_match.group(1)
@@ -222,8 +222,8 @@ def verify_footer_contact_labels(document: str, locale: str, url: str) -> None:
             )
 
 for locale, page in contact_pages.items():
-    if "abd.yusuf.ibrahim.mustafa@gmail.com" not in page or "contact@pomerol.trade" not in page or not re.search(r"132\D*4269\D*4270", page) or "Yusuf" not in page:
-        raise RuntimeError(f"{locale} contact page does not contain Yusuf’s unified contact details and business email")
+    if "13923387986@163.com" not in page or "contact@pomerol.trade" not in page or not re.search(r"139\D*2338\D*7986", page) or "Nicole" not in page:
+        raise RuntimeError(f"{locale} contact page does not contain Nicole’s unified contact details and business email")
     verify_footer_contact_labels(
         page, locale, f"{BASE}/{locale if locale != 'en' else ''}contact/"
     )
