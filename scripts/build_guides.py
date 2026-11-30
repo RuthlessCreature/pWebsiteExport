@@ -59,9 +59,9 @@ def guide_cards():
 
 def build_hub():
     url=BASE+'/resources/guides/'
-    title='China Sourcing Buyer Guides | Pomerol International'
-    desc='Practical buyer guides for sourcing products from China: supplier verification, RFQs, sample approval, inspection, consolidation, OEM/ODM and sourcing cost control.'
-    body=f'''<section class="page-hero"><div class="wrap"><div class="eyebrow">Knowledge center</div><h1 class="display">China sourcing buyer guides.</h1><p>Practical operating guides for overseas buyers who need to source, verify, develop, inspect and consolidate products in China. Written around buyer-side control points rather than generic supplier lists.</p></div></section><section class="section"><div class="wrap"><div class="grid-3">{guide_cards()}</div></div></section><section class="band"><div class="wrap band-grid"><h2 class="display">Need help applying the process to a live product or supplier?</h2><div><a class="btn ghost" href="/contact/">Send the brief to Nicole →</a></div></div></section>'''
+    title='China Sourcing Buyer Guides Before You Order | Pomerol International'
+    desc='Eight buyer guides for China orders: supplier checks, RFQs, sample approval, inspection, consolidation, OEM/ODM and cost. Apply them before you commit.'
+    body=f'''<section class="page-hero"><div class="wrap"><div class="eyebrow">Knowledge center</div><h1 class="display">China sourcing buyer guides to use before you order.</h1><p>Eight operating guides for overseas buyers: supplier verification, RFQs, sample approval, inspection, consolidation, OEM/ODM and cost. Written around buyer-side control points rather than generic supplier lists.</p></div></section><section class="section"><div class="wrap"><div class="grid-3">{guide_cards()}</div></div></section><section class="band"><div class="wrap band-grid"><h2 class="display">Need help applying the process to a live product or supplier?</h2><div><a class="btn ghost" href="/contact/">Send the brief to Nicole →</a></div></div></section>'''
     d=PUBLIC/'resources'/'guides'; d.mkdir(parents=True,exist_ok=True)
     (d/'index.html').write_text(f'<!doctype html><html lang="en"><head>{head(title,desc,url,BASE+"/assets/photos/product-development.jpg")}</head><body>{nav()}<main>{body}</main>{footer()}</body></html>',encoding='utf-8')
 
