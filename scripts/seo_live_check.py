@@ -200,12 +200,13 @@ def verify_footer_contact_labels(document: str, locale: str, url: str) -> None:
         raise RuntimeError(f"{url}: footer not found")
 
     labels = CONTACT_LABELS[locale.rstrip("/").split("-", 1)[0]]
-    targets = (
-        ("tel:+8613923387986", labels[0]),
-        ("mailto:13923387986@163.com", labels[1]),
-        ("mailto:contact@pomerol.trade", labels[2]),
-    )
     footer = footer_match.group(1)
+    targets = [
+        ("tel:+8613923387986", labels[0]),
+        ("mailto:abd.yusuf.ibrahim.mustafa@gmail.com", labels[1]),
+    ]
+    if "mailto:contact@pomerol.trade" in footer.casefold():
+        targets.append(("mailto:contact@pomerol.trade", labels[2]))
     for href, label in targets:
         anchor_pattern = re.compile(
             r"""<a\b[^>]*\bhref=["']""" + re.escape(href) + r"""["'][^>]*>(.*?)</a>""",
@@ -222,7 +223,7 @@ def verify_footer_contact_labels(document: str, locale: str, url: str) -> None:
             )
 
 for locale, page in contact_pages.items():
-    if "13923387986@163.com" not in page or "contact@pomerol.trade" not in page or not re.search(r"139\D*2338\D*7986", page) or "Nicole" not in page:
+    if "abd.yusuf.ibrahim.mustafa@gmail.com" not in page or "contact@pomerol.trade" not in page or not re.search(r"139\D*2338\D*7986", page) or "Nicole" not in page:
         raise RuntimeError(f"{locale} contact page does not contain Nicole’s unified contact details and business email")
     verify_footer_contact_labels(
         page, locale, f"{BASE}/{locale if locale != 'en' else ''}contact/"

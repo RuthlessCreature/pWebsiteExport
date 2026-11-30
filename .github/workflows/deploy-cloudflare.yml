@@ -42,15 +42,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if grep -RniE 'abd\.yusuf\.ibrahim\.mustafa@gmail\.com|132 4269 4270|8613242694270' public --include='*.html' --include='*.js' --include='*.xml' --include='*.txt'; then
-            echo 'Previous Yusuf contact identity remains in public source.' >&2
+          if grep -RniE '13923387986@163\.com|132 4269 4270|8613242694270' public --include='*.html' --include='*.js' --include='*.xml' --include='*.txt'; then
+            echo 'Legacy 163 contact email or previous phone remains in public source.' >&2
             exit 1
           fi
           if grep -Rnw 'Yusuf' public --include='*.html' --include='*.js' --include='*.xml' --include='*.txt'; then
             echo 'Yusuf remains in public contact content.' >&2
             exit 1
           fi
-          grep -Rql '13923387986@163.com' public --include='*.html' --include='*.js'
+          grep -Rql 'abd.yusuf.ibrahim.mustafa@gmail.com' public --include='*.html' --include='*.js'
           grep -Rql '139 2338 7986' public --include='*.html' --include='*.js'
           grep -Rql 'Phone / WeChat' public --include='*.html'
           grep -Rql '电话 / 微信' public --include='*.html'
@@ -79,7 +79,8 @@ jobs:
           python scripts/validate_robots.py
           python scripts/html_sitemap_smoke.py
           ! grep -RniE 'images\.pexels\.com|pexels\.com|openai|chatgpt|api\.openai\.com|fonts\.googleapis\.com|cdnjs|jsdelivr|unpkg' public --include='*.html' --include='*.css' --include='*.js'
-          ! grep -RniE 'abd\.yusuf\.ibrahim\.mustafa@gmail\.com|132 4269 4270|8613242694270' public --include='*.html' --include='*.js'
+          ! grep -RniE '13923387986@163\.com|132 4269 4270|8613242694270' public --include='*.html' --include='*.js'
+          grep -Rql 'abd.yusuf.ibrahim.mustafa@gmail.com' public --include='*.html' --include='*.js'
           ! grep -Rnw 'Yusuf' public --include='*.html' --include='*.js'
           grep -Rql 'Phone / WeChat' public --include='*.html'
           grep -Rql '电话 / 微信' public --include='*.html'

@@ -59,7 +59,7 @@ def nav(code):
 def footer(code):
     l=LOCALES[code]
     phone={"zh":"电话 / 微信：","ja":"電話 / WeChat：","ru":"Телефон / WeChat:","es":"Teléfono / WeChat:","pt":"Telefone / WeChat:"}[code]
-    return f'<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="{l["home"]}"><img src="/assets/logo.svg" alt=""><span>Pomerol International<small>波美猴国际贸易（珠海）有限公司</small></span></a></div><div><h4>{esc(l["all"])}</h4><a href="{l["hub"]}">{esc(l["hub_h1"])}</a><a href="/{code}/cases/">Case Library</a></div><div><h4>Nicole</h4><a href="tel:+8613923387986">{phone} +86 139 2338 7986</a><a href="mailto:13923387986@163.com">13923387986@163.com</a></div></div></div></footer>'
+    return f'<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="{l["home"]}"><img src="/assets/logo.svg" alt=""><span>Pomerol International<small>波美猴国际贸易（珠海）有限公司</small></span></a></div><div><h4>{esc(l["all"])}</h4><a href="{l["hub"]}">{esc(l["hub_h1"])}</a><a href="/{code}/cases/">Case Library</a></div><div><h4>Nicole</h4><a href="tel:+8613923387986">{phone} +86 139 2338 7986</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">abd.yusuf.ibrahim.mustafa@gmail.com</a></div></div></div></footer>'
 
 def head(code,slug,title,desc,image,hub=False):
     l=LOCALES[code]; url=BASE+(l['hub'] if hub else f'/{code}/resources/guides/{slug}/')

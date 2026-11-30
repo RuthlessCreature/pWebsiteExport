@@ -70,7 +70,7 @@ def org(language='en'):
     phone_label = footer_contact_labels(language)[0].rstrip(':：').strip()
     def point(email):
         return {'@type':'ContactPoint','name':'Nicole','contactType':'sales','email':email,'telephone':'+86 139 2338 7986','description':phone_label,'availableLanguage':['English','Chinese','Japanese','Russian','Spanish','Portuguese'],'areaServed':'Worldwide'}
-    return {'@type':'Organization','@id':ORG_ID,'name':'Pomerol International','legalName':'Pomerol International Trade (Zhuhai) Co., Ltd.','alternateName':'波美猴国际贸易（珠海）有限公司','url':BASE+'/','logo':BASE+'/assets/logo.svg','email':'13923387986@163.com','telephone':'+86 139 2338 7986','address':{'@type':'PostalAddress','addressLocality':'Zhuhai','addressRegion':'Guangdong','addressCountry':'CN'},'contactPoint':[point('contact@pomerol.trade'), point('13923387986@163.com')],'areaServed':'Worldwide','knowsAbout':['China sourcing','supplier sourcing','procurement','OEM and ODM','quality inspection','factory verification','export coordination','multi-supplier consolidation']}
+    return {'@type':'Organization','@id':ORG_ID,'name':'Pomerol International','legalName':'Pomerol International Trade (Zhuhai) Co., Ltd.','alternateName':'波美猴国际贸易（珠海）有限公司','url':BASE+'/','logo':BASE+'/assets/logo.svg','email':'abd.yusuf.ibrahim.mustafa@gmail.com','telephone':'+86 139 2338 7986','address':{'@type':'PostalAddress','addressLocality':'Zhuhai','addressRegion':'Guangdong','addressCountry':'CN'},'contactPoint':[point('contact@pomerol.trade'), point('abd.yusuf.ibrahim.mustafa@gmail.com')],'areaServed':'Worldwide','knowsAbout':['China sourcing','supplier sourcing','procurement','OEM and ODM','quality inspection','factory verification','export coordination','multi-supplier consolidation']}
 
 def website(): return {'@type':'WebSite','@id':SITE_ID,'url':BASE+'/','name':'Pomerol International','alternateName':'Pomerol China Sourcing','publisher':{'@id':ORG_ID},'inLanguage':['en','zh-CN','ja','ru','es','pt']}
 
@@ -130,7 +130,7 @@ def label_footer_contacts(text):
         footer = match.group(2)
         targets = (
             ("tel:+8613923387986", labels[0]),
-            ("mailto:13923387986@163.com", labels[1]),
+            ("mailto:abd.yusuf.ibrahim.mustafa@gmail.com", labels[1]),
             ("mailto:contact@pomerol.trade", labels[2]),
         )
         for href, label in targets:
@@ -148,17 +148,6 @@ def label_footer_contacts(text):
 
             footer = pattern.sub(add_label, footer)
 
-        if "contact@pomerol.trade" not in footer.casefold():
-            direct_email = re.compile(
-                r'(<a\b[^>]*\bhref=["\']mailto:abd\.yusuf\.ibrahim\.mustafa@gmail\.com["\'][^>]*>.*?</a>)',
-                re.I | re.S,
-            )
-            if direct_email.search(footer):
-                footer = direct_email.sub(
-                    r'\1<a href="mailto:contact@pomerol.trade">' + labels[2] + ' contact@pomerol.trade</a>',
-                    footer,
-                    count=1,
-                )
         return match.group(1) + footer + match.group(3)
 
     return re.sub(r'(<footer\b[^>]*>)([\s\S]*?)(</footer>)', update_footer, text, count=1, flags=re.I)
@@ -180,7 +169,7 @@ def inject(p):
     p.write_text(re.sub(r'<img\b[^>]*>',repl,text,flags=re.I),encoding='utf-8')
 
 def nav(): return '<header class="nav-shell"><nav class="nav wrap"><a class="brand" href="/en/"><img src="/assets/logo.svg" alt="Pomerol International"><span>Pomerol International<small>China sourcing & procurement</small></span></a><button class="menu-btn" data-menu aria-label="Menu">☰</button><div class="navlinks" data-nav><a href="/china-sourcing-agent/">Sourcing</a><a href="/services/">Services</a><a href="/cases/">Case Library</a><a href="/about/">About</a><a href="/resources/">Resources</a><a class="nav-cta" href="/contact/">Start an RFQ</a></div></nav></header>'
-def footer(): return '<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="/en/"><img src="/assets/logo.svg" alt=""><span>Pomerol International<small>波美猴国际贸易（珠海）有限公司</small></span></a><p style="max-width:380px;color:#aebccd">China sourcing, procurement, OEM/ODM, quality control and export coordination for overseas buyers.</p></div><div><h4>Core services</h4><a href="/china-sourcing-agent/">China sourcing agent</a><a href="/china-procurement-services/">Procurement services</a><a href="/china-oem-odm-sourcing/">OEM / ODM</a><a href="/china-quality-inspection/">Quality inspection</a></div><div><h4>Industries</h4><a href="/industrial-sourcing-china/">Industrial</a><a href="/electronics-sourcing-china/">Electronics</a><a href="/solar-energy-storage-sourcing-china/">Energy</a><a href="/hotel-supplies-sourcing-china/">Hospitality</a></div><div><h4>Nicole</h4><a href="tel:+8613923387986">Phone / WeChat: +86 139 2338 7986</a><a href="mailto:contact@pomerol.trade">Business email · contact@pomerol.trade</a><a href="mailto:13923387986@163.com">13923387986@163.com</a></div></div><div class="footer-bottom"><span>© 2026 Pomerol International Trade (Zhuhai) Co., Ltd.</span><span><a style="display:inline" href="/privacy/">Privacy</a> · <a style="display:inline" href="/terms/">Terms</a></span></div></div></footer>'
+def footer(): return '<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="/en/"><img src="/assets/logo.svg" alt=""><span>Pomerol International<small>波美猴国际贸易（珠海）有限公司</small></span></a><p style="max-width:380px;color:#aebccd">China sourcing, procurement, OEM/ODM, quality control and export coordination for overseas buyers.</p></div><div><h4>Core services</h4><a href="/china-sourcing-agent/">China sourcing agent</a><a href="/china-procurement-services/">Procurement services</a><a href="/china-oem-odm-sourcing/">OEM / ODM</a><a href="/china-quality-inspection/">Quality inspection</a></div><div><h4>Industries</h4><a href="/industrial-sourcing-china/">Industrial</a><a href="/electronics-sourcing-china/">Electronics</a><a href="/solar-energy-storage-sourcing-china/">Energy</a><a href="/hotel-supplies-sourcing-china/">Hospitality</a></div><div><h4>Nicole</h4><a href="tel:+8613923387986">Phone / WeChat: +86 139 2338 7986</a><a href="mailto:contact@pomerol.trade">Business email · contact@pomerol.trade</a><a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">abd.yusuf.ibrahim.mustafa@gmail.com</a></div></div><div class="footer-bottom"><span>© 2026 Pomerol International Trade (Zhuhai) Co., Ltd.</span><span><a style="display:inline" href="/privacy/">Privacy</a> · <a style="display:inline" href="/terms/">Terms</a></span></div></div></footer>'
 
 def case_cards(cases,ids):
     out=[]
@@ -283,7 +272,7 @@ Pomerol International Trade (Zhuhai) Co., Ltd. publishes support for requirement
 - Contact person: Nicole
 - Phone / WeChat: +86 139 2338 7986
 - Business email: contact@pomerol.trade
-- Direct email: 13923387986@163.com
+- Direct email: abd.yusuf.ibrahim.mustafa@gmail.com
 - English contact: https://pomerol.trade/contact/
 - Chinese contact: https://pomerol.trade/zh/contact/
 - Contact methods are labeled in all six published languages.

@@ -1,4 +1,4 @@
-const CONTACT={name:'Nicole',email:'13923387986@163.com',phoneDisplay:'+86 139 2338 7986',phone:'+8613923387986',phoneLabel:'Phone / WeChat',wechat:'13923387986'};
+const CONTACT={name:'Nicole',email:'abd.yusuf.ibrahim.mustafa@gmail.com',phoneDisplay:'+86 139 2338 7986',phone:'+8613923387986',phoneLabel:'Phone / WeChat',wechat:'13923387986'};
 const SITE_LOCALES=['zh','ja','ru','es','pt'];
 
 function localizedEquivalent(path,code){
