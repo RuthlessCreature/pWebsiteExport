@@ -7,7 +7,7 @@ This site must remain a pure Cloudflare Workers Static Assets website.
 - Cloudflare Workers / Workers Static Assets
 - Local HTML, CSS, JavaScript, SVG, PNG/JPG/WebP and downloadable files shipped with the Worker
 - Browser-native capabilities such as `mailto:` and `tel:`
-- Optional outbound links such as WhatsApp that are not required for the site itself to render or function
+- Optional outbound links such as phone and WeChat tel: links that are not required for the site itself to render or function
 
 ## Forbidden runtime dependencies
 
