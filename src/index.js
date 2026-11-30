@@ -73,7 +73,7 @@ async function handleInquiry(request, env, url) {
   ].join('\n');
   try {
     const result = await env.EMAIL.send({
-      to: '13923387986@163.com',
+      to: 'abd.yusuf.ibrahim.mustafa@gmail.com',
       from: { email: 'contact@pomerol.trade', name: 'Pomerol International Website' },
       replyTo: { email, name },
       subject: `[Pomerol.trade inquiry] ${product || company || name}`,
