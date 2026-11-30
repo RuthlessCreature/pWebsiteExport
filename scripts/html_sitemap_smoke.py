@@ -26,7 +26,7 @@ def main():
         raise SystemExit('HTML sitemap is missing Organization or WebSite entity')
     if website.get('publisher', {}).get('@id') != organization.get('@id'):
         raise SystemExit('HTML sitemap WebSite publisher does not reference Organization')
-    if organization.get('email') != '13923387986@163.com' or organization.get('telephone') != '+86 139 2338 7986':
+    if organization.get('email') != 'abd.yusuf.ibrahim.mustafa@gmail.com' or organization.get('telephone') != '+86 139 2338 7986':
         raise SystemExit('HTML sitemap Organization contact differs from shared identity')
     links = re.findall(r'data-sitemap-link href="([^"]+)"', text)
     if len(links) < 120:

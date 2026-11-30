@@ -25,4 +25,4 @@ The public case and scenario library is illustrative. It is not evidence by itse
 Nicole  
 Phone / WeChat: +86 139 2338 7986  
 Business email: contact@pomerol.trade  
-Direct email: 13923387986@163.com
+Direct email: abd.yusuf.ibrahim.mustafa@gmail.com
