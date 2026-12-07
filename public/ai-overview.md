@@ -22,7 +22,10 @@ The public case and scenario library is illustrative. It is not evidence by itse
 
 ## Contact
 
-Nicole  
-Phone / WeChat: +86 139 2338 7986  
-Business email: contact@pomerol.trade  
-Direct email: abd.yusuf.ibrahim.mustafa@gmail.com
+- Contact person: Yusuf
+- Phone: +86 13242694270
+- WhatsApp: https://wa.me/8613242694270
+- Telegram: https://t.me/+8613242694270
+- WeChat / Messenger: +86 13242694270
+- Business email: contact@pomerol.trade
+- Direct email: abd.yusuf.ibrahim.mustafa@gmail.com

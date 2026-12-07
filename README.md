@@ -20,8 +20,8 @@ Public corporate sourcing website for **Pomerol International Trade (Zhuhai) Co.
 
 ## Business Contact
 
-**Nicole**
-- Phone / WeChat: +86 139 2338 7986
+**Yusuf**
+- Phone: +86 13242694270
 - Email: abd.yusuf.ibrahim.mustafa@gmail.com
 
 The production site currently publishes English, Chinese, Japanese, Russian, Spanish and Portuguese content, including multilingual buyer guides with reciprocal `hreflang` relationships.

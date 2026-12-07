@@ -42,18 +42,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if grep -RniE '13923387986@163\.com|132 4269 4270|8613242694270' public --include='*.html' --include='*.js' --include='*.xml' --include='*.txt'; then
-            echo 'Legacy 163 contact email or previous phone remains in public source.' >&2
+          if grep -RniE 'Nicole|139[[:space:]-]*2338[[:space:]-]*7986' public --include='*.html' --include='*.js' --include='*.xml' --include='*.txt' --include='*.md'; then
+            echo 'Previous public contact details remain in source.' >&2
             exit 1
           fi
-          if grep -Rnw 'Yusuf' public --include='*.html' --include='*.js' --include='*.xml' --include='*.txt'; then
-            echo 'Yusuf remains in public contact content.' >&2
-            exit 1
-          fi
-          grep -Rql 'abd.yusuf.ibrahim.mustafa@gmail.com' public --include='*.html' --include='*.js'
-          grep -Rql '139 2338 7986' public --include='*.html' --include='*.js'
-          grep -Rql 'Phone / WeChat' public --include='*.html'
-          grep -Rql '电话 / 微信' public --include='*.html'
+          for route in contact zh/contact ja/contact ru/contact es/contact pt/contact; do
+            grep -qw 'Yusuf' "public/$route/index.html"
+            grep -q 'tel:+8613242694270' "public/$route/index.html"
+            grep -q 'mailto:abd.yusuf.ibrahim.mustafa@gmail.com' "public/$route/index.html"
+            grep -Fq 'https://wa.me/8613242694270' "public/$route/index.html"
+            grep -Fq 'https://t.me/+8613242694270' "public/$route/index.html"
+            grep -Fq 'Messenger: +86 13242694270' "public/$route/index.html"
+            grep -q 'mailto:contact@pomerol.trade' "public/$route/index.html"
+          done
 
       - name: Build SEO pages, multilingual knowledge center and metadata
         shell: bash
@@ -79,11 +80,12 @@ jobs:
           python scripts/validate_robots.py
           python scripts/html_sitemap_smoke.py
           ! grep -RniE 'images\.pexels\.com|pexels\.com|openai|chatgpt|api\.openai\.com|fonts\.googleapis\.com|cdnjs|jsdelivr|unpkg' public --include='*.html' --include='*.css' --include='*.js'
-          ! grep -RniE '13923387986@163\.com|132 4269 4270|8613242694270' public --include='*.html' --include='*.js'
-          grep -Rql 'abd.yusuf.ibrahim.mustafa@gmail.com' public --include='*.html' --include='*.js'
-          ! grep -Rnw 'Yusuf' public --include='*.html' --include='*.js'
-          grep -Rql 'Phone / WeChat' public --include='*.html'
-          grep -Rql '电话 / 微信' public --include='*.html'
+          if grep -RniE 'Nicole|139[[:space:]-]*2338[[:space:]-]*7986' public --include='*.html' --include='*.js' --include='*.xml' --include='*.txt' --include='*.md'; then
+            echo 'Previous public contact details remain after generation.' >&2
+            exit 1
+          fi
+          grep -Rql 'tel:+8613242694270' public --include='*.html'
+          grep -Rql 'mailto:abd.yusuf.ibrahim.mustafa@gmail.com' public --include='*.html'
           ! grep -Rni 'pwebsite-export\.nostalgia-ho\.workers\.dev' public --include='*.html' --include='*.xml' --include='*.txt'
           for f in public/en/index.html public/zh/index.html public/ja/index.html public/ru/index.html public/es/index.html public/pt/index.html public/ja/cases/index.html public/ru/cases/index.html public/es/cases/index.html public/pt/cases/index.html; do test -s "$f"; done
           node --check public/assets/site.js
