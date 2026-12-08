@@ -1,33 +1,61 @@
-const CONTACT={name:'Yusuf',email:'abd.yusuf.ibrahim.mustafa@gmail.com',phoneDisplay:'+86 13242694270',phone:'+8613242694270',phoneLabel:'Phone'};
-const SITE_LOCALES=['zh','ja','ru','es','pt'];
+const SITE_LANGUAGES = {
+  en: { name: 'English', badge: 'EN', language: 'Language', menu: 'Menu' },
+  'zh-cn': { name: '简体中文', badge: '中文', language: '语言', menu: '菜单' },
+  ja: { name: '日本語', badge: '日本語', language: '言語', menu: 'メニュー' },
+  ru: { name: 'Русский', badge: 'RU', language: 'Язык', menu: 'Меню' },
+  es: { name: 'Español', badge: 'ES', language: 'Idioma', menu: 'Menú' },
+  pt: { name: 'Português', badge: 'PT', language: 'Idioma', menu: 'Menu' }
+};
 
-function localizedEquivalent(path,code){
-  const m=path.match(/^\/(zh|ja|ru|es|pt)(\/.*|\/$)/);let base=m?(m[2]||'/'):path;
-  if(base==='/en/'||base==='/')base='/';
-  const deep=new Set(['/services/','/about/','/resources/','/contact/','/cases/']);
-  const guide=base.match(/^\/resources\/guides\/(.*)$/);
-  if(code==='en'){
-    if(base==='/')return '/en/';
-    if(deep.has(base)||guide)return base;
-    return '/en/';
+const nav = document.querySelector('[data-nav]');
+const menuButton = document.querySelector('[data-menu]');
+if (nav) {
+  const activeLanguage = document.documentElement.lang.toLowerCase();
+  const ui = SITE_LANGUAGES[activeLanguage] || SITE_LANGUAGES.en;
+  const alternates = new Map(
+    [...document.querySelectorAll('link[rel="alternate"][hreflang][href]')].map(link => [
+      link.hreflang.toLowerCase(),
+      new URL(link.href).pathname
+    ])
+  );
+
+  for (const link of nav.querySelectorAll('a')) {
+    if (/^\/(?:en|zh|ja|ru|es|pt)\/$/.test(link.getAttribute('href')) && !link.classList.contains('nav-cta')) {
+      link.remove();
+    }
   }
-  if(base==='/')return `/${code}/`;
-  if(deep.has(base))return `/${code}${base}`;
-  if(guide)return `/${code}${base}`;
-  return `/${code}/`;
+
+  const languageMenu = document.createElement('details');
+  languageMenu.className = 'lang-menu';
+  const summary = languageMenu.appendChild(document.createElement('summary'));
+  summary.textContent = ui.badge;
+  summary.setAttribute('aria-label', ui.language + ': ' + ui.name);
+
+  const options = languageMenu.appendChild(document.createElement('div'));
+  options.className = 'lang-popover';
+  for (const [code, language] of Object.entries(SITE_LANGUAGES)) {
+    const link = options.appendChild(document.createElement('a'));
+    const fallback = code === activeLanguage ? location.pathname : '/' + code.split('-')[0] + '/';
+    link.href = alternates.get(code) || fallback;
+    link.hreflang = code;
+    link.lang = code;
+    link.textContent = language.name;
+    if (code === activeLanguage) link.setAttribute('aria-current', 'page');
+  }
+  nav.insertBefore(languageMenu, nav.querySelector('.nav-cta'));
+
+  if (menuButton) {
+    nav.id = 'site-navigation';
+    menuButton.setAttribute('aria-controls', nav.id);
+    menuButton.setAttribute('aria-label', ui.menu);
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      if (!open) languageMenu.open = false;
+    });
+  }
 }
-
-(()=>{
-  const nav=document.querySelector('[data-nav]');
-  if(!nav) return;
-  [...nav.querySelectorAll('a')].forEach(a=>{const h=a.getAttribute('href')||'';if(['/zh/','/en/','/ja/','/ru/','/es/','/pt/'].includes(h)&&!a.classList.contains('nav-cta'))a.remove();});
-  const path=location.pathname;let active='EN';if(path.startsWith('/zh/'))active='中文';else if(path.startsWith('/ja/'))active='日本語';else if(path.startsWith('/ru/'))active='RU';else if(path.startsWith('/es/'))active='ES';else if(path.startsWith('/pt/'))active='PT';
-  const lang=document.createElement('details');lang.className='lang-menu';
-  lang.innerHTML=`<summary>${active}</summary><div class="lang-popover"><a href="${localizedEquivalent(path,'zh')}">中文</a><a href="${localizedEquivalent(path,'en')}">English</a><a href="${localizedEquivalent(path,'ja')}">日本語</a><a href="${localizedEquivalent(path,'ru')}">Русский</a><a href="${localizedEquivalent(path,'es')}">Español</a><a href="${localizedEquivalent(path,'pt')}">Português</a></div>`;
-  const cta=nav.querySelector('.nav-cta');nav.insertBefore(lang,cta||null);
-})();
-
-const menuButton=document.querySelector('[data-menu]');const nav=document.querySelector('[data-nav]');if(menuButton&&nav){menuButton.addEventListener('click',()=>nav.classList.toggle('open'));}
 
 function trackEvent(event,target=''){
   const payload=JSON.stringify({event,page:location.pathname,target,language:document.documentElement.lang||''});
@@ -50,12 +78,11 @@ document.addEventListener('click',(e)=>{
 const inquiry=document.querySelector('[data-inquiry-form]');
 if(inquiry){
   trackEvent('rfq_open','contact-form');
+  const button=inquiry.querySelector('button[type="submit"]');
   inquiry.addEventListener('submit',async (e)=>{
     e.preventDefault();
     const data=new FormData(inquiry);
     const status=inquiry.querySelector('[data-inquiry-status]');
-    const button=inquiry.querySelector('button[type="submit"]');
-    const original=button.textContent;
     button.disabled=true;
     if(status)status.textContent=inquiry.dataset.sending||'Sending…';
     try{
@@ -71,7 +98,7 @@ if(inquiry){
       if(status)status.textContent=inquiry.dataset.error||'Unable to send. Please email Yusuf directly.';
     }finally{
       button.disabled=false;
-      button.textContent=original;
     }
   });
+  button.disabled = false;
 }

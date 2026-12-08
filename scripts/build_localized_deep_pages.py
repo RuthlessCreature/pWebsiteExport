@@ -105,10 +105,48 @@ def chat_contacts(code):
     )
 
 
+FORM_COPY = {
+    "zh": ("填写询价表", "邮件联系 Yusuf", "产品开发与采购沟通", "此表单需要 JavaScript。也可以直接发邮件给 Yusuf。", "隐私政策（英文）"),
+    "ja": ("問い合わせフォームへ", "Yusuf にメール", "製品開発と調達の打ち合わせ", "フォームの利用には JavaScript が必要です。Yusuf に直接メールすることもできます。", "プライバシーポリシー（英語）"),
+    "ru": ("Заполнить форму запроса", "Написать Yusuf", "Обсуждение разработки и закупки товара", "Для работы формы нужен JavaScript. Также можно написать Yusuf напрямую по электронной почте.", "Политика конфиденциальности (на английском)"),
+    "es": ("Abrir el formulario de consulta", "Escribir a Yusuf", "Reunión sobre desarrollo de productos y abastecimiento", "Para usar el formulario, activa JavaScript. También puedes escribir a Yusuf por correo.", "Política de privacidad (en inglés)"),
+    "pt": ("Abrir o formulário de consulta", "Enviar e-mail a Yusuf", "Conversa sobre desenvolvimento de produtos e compras", "O formulário precisa de JavaScript. Você também pode enviar um e-mail diretamente ao Yusuf.", "Política de privacidade (em inglês)"),
+}
+
+FORM_FIELDS = (
+    ("name", "text", 120, "name"),
+    ("company", "text", 160, "organization"),
+    ("email", "email", 180, "email"),
+    ("market", "text", 120, ""),
+    ("product", "text", 240, ""),
+    ("quantity", "text", 120, ""),
+    ("timing", "text", 120, ""),
+)
+
+
+def inquiry_fields(copy):
+    fields = []
+    for name, field_type, max_length, autocomplete in FORM_FIELDS:
+        required = name in {"name", "email"}
+        required_attr = " required" if required else ""
+        autocomplete_attr = f' autocomplete="{autocomplete}"' if autocomplete else ""
+        field_class = "field full" if name == "product" else "field"
+        label = e(copy[name]) + (" *" if required else "")
+        fields.append(
+            f'<div class="{field_class}"><label for="inquiry-{name}">{label}</label>'
+            f'<input id="inquiry-{name}" type="{field_type}" name="{name}" maxlength="{max_length}"'
+            f'{required_attr}{autocomplete_attr}></div>'
+        )
+    fields.append(
+        f'<div class="field full"><label for="inquiry-message">{e(copy["message"])} *</label>'
+        '<textarea id="inquiry-message" name="message" rows="6" required minlength="10" maxlength="4000"></textarea></div>'
+    )
+    return "".join(fields)
+
+
 def contact_body(code):
     d=COPY[code]['contact_page']; prep=''.join(f'<li>{e(x)}</li>' for x in d['prep_items'])
     consent={"en":"I agree that this information may be used to respond to my inquiry.","zh":"我同意使用以上信息回复本次咨询。","ja":"この問い合わせへの回答のために、上記の情報を使用することに同意します。","ru":"Я согласен(на) использовать эти сведения для ответа на мой запрос.","es":"Acepto que esta información se use para responder a mi consulta.","pt":"Concordo que estas informações sejam usadas para responder à minha consulta."}[code]
-    privacy={"en":"Privacy Policy","zh":"隐私政策","ja":"プライバシーポリシー","ru":"Политика конфиденциальности","es":"Política de privacidad","pt":"Política de privacidade"}[code]
     submit={"en":"Send inquiry","zh":"发送咨询","ja":"問い合わせを送信","ru":"Отправить запрос","es":"Enviar consulta","pt":"Enviar consulta"}[code]
     status={"en":("Sending your inquiry…","Thanks — your inquiry has been emailed to Yusuf.","We could not send this right now. Please email Yusuf directly at abd.yusuf.ibrahim.mustafa@gmail.com."),"zh":("正在发送…","已收到，咨询已发送给 Yusuf。","暂时无法发送，请直接邮件联系 Yusuf：abd.yusuf.ibrahim.mustafa@gmail.com。"),"ja":("送信中…","お問い合わせをYusufへ送信しました。","送信できませんでした。Yusufへ直接メールしてください：abd.yusuf.ibrahim.mustafa@gmail.com。"),"ru":("Отправка…","Запрос отправлен Yusuf.","Не удалось отправить. Напишите Yusuf: abd.yusuf.ibrahim.mustafa@gmail.com."),"es":("Enviando…","Tu consulta se envió a Yusuf.","No se pudo enviar. Escribe a Yusuf: abd.yusuf.ibrahim.mustafa@gmail.com."),"pt":("Enviando…","Sua consulta foi enviada a Yusuf.","Não foi possível enviar. Escreva para Yusuf: abd.yusuf.ibrahim.mustafa@gmail.com.")}[code]
     phone_label, direct_email_label, business_email_label = {
@@ -118,7 +156,31 @@ def contact_body(code):
         "es": ("Teléfono:", "Correo directo:", "Correo comercial:"),
         "pt": ("Telefone:", "E-mail direto:", "E-mail comercial:"),
     }[code]
-    return f'<section class="page-hero"><div class="wrap page-hero-grid"><div><div class="eyebrow">{e(d["eyebrow"])}</div><h1 class="display">{e(d["h1"])}</h1><p>{e(d["intro"])}</p><div class="hero-actions"><a class="btn primary" href="tel:+8613242694270">{phone_label.rstrip("：: ")} →</a><a class="btn light" href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">Email Yusuf</a></div></div><div><img src="/assets/photos/product-development.jpg" alt="Start a China sourcing RFQ"></div></div></section><section class="section"><div class="wrap split"><div><div class="eyebrow">{e(d["prep"])}</div><h2 class="display">{e(d["prep"])}</h2><ul>{prep}</ul><div class="notice-box">Yusuf · {phone_label} +86 13242694270 · {direct_email_label} <a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">abd.yusuf.ibrahim.mustafa@gmail.com</a> · {business_email_label} <a href="mailto:contact@pomerol.trade">contact@pomerol.trade</a></div>{chat_contacts(code)}</div><form class="card" data-inquiry-form data-sending="{e(status[0])}" data-success="{e(status[1])}" data-error="{e(status[2])}"><h3>{e(d["form_title"])}</h3><label>{e(d["name"])}<input name="name" autocomplete="name" required maxlength="120"></label><label>{e(d["company"])}<input name="company" autocomplete="organization" maxlength="160"></label><label>{e(d["email"])}<input name="email" type="email" autocomplete="email" required maxlength="180"></label><label>{e(d["market"])}<input name="market" maxlength="120"></label><label>{e(d["product"])}<input name="product" maxlength="240"></label><label>{e(d["quantity"])}<input name="quantity" maxlength="120"></label><label>{e(d["timing"])}<input name="timing" maxlength="120"></label><label>{e(d["message"])}<textarea name="message" rows="6" required minlength="10" maxlength="4000"></textarea></label><label class="field"><input type="checkbox" name="consent" required> {e(consent)} <a href="/privacy/">{e(privacy)}</a></label><input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><p data-inquiry-status role="status" aria-live="polite"></p><button class="btn primary" type="submit">{e(submit)}</button></form></div></section>'
+    open_form, email_yusuf, image_alt, no_script, privacy = FORM_COPY[code]
+    return (
+        '<section class="page-hero"><div class="wrap page-hero-grid"><div>'
+        f'<div class="eyebrow">{e(d["eyebrow"])}</div><h1 class="display">{e(d["h1"])}</h1><p>{e(d["intro"])}</p>'
+        f'<div class="hero-actions"><a class="btn primary" href="#inquiry">{e(open_form)} →</a>'
+        f'<a class="btn light" href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">{e(email_yusuf)}</a></div>'
+        f'</div><div><img src="/assets/photos/product-development.jpg" alt="{e(image_alt)}"></div></div></section>'
+        '<section class="section"><div class="wrap split inquiry-layout"><div>'
+        f'<h2 class="display">{e(d["prep"])}</h2><ul>{prep}</ul>'
+        f'<div class="notice-box">Yusuf · {phone_label} <a href="tel:+8613242694270">+86 13242694270</a><br>'
+        f'{direct_email_label} <a href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">abd.yusuf.ibrahim.mustafa@gmail.com</a><br>'
+        f'{business_email_label} <a href="mailto:contact@pomerol.trade">contact@pomerol.trade</a></div>'
+        f'{chat_contacts(code)}</div>'
+        '<form id="inquiry" class="form-card" method="post" action="/api/inquiry" data-inquiry-form '
+        f'data-sending="{e(status[0])}" data-success="{e(status[1])}" data-error="{e(status[2])}">'
+        f'<h2>{e(d["form_title"])}</h2><div class="form-grid">{inquiry_fields(d)}'
+        f'<div class="field full"><label class="consent-row"><input type="checkbox" name="consent" required><span>{e(consent)}</span></label>'
+        f'<a class="small-link" href="/privacy/" hreflang="en">{e(privacy)}</a></div>'
+        '<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>'
+        '<div class="field full"><p data-inquiry-status role="status" aria-live="polite"></p>'
+        f'<button class="btn primary" type="submit" disabled>{e(submit)}</button>'
+        f'<noscript><p>{e(no_script)} <a class="small-link" href="mailto:abd.yusuf.ibrahim.mustafa@gmail.com">{e(email_yusuf)}</a></p></noscript>'
+        '</div></div></form></div></section>'
+    )
+
 
 def write_pages():
     made=0

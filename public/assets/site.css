@@ -89,11 +89,24 @@ button,input,textarea,select{font:inherit}
 .table-scroll{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:12px;background:#fff}.table-scroll table{width:100%;min-width:760px;border-collapse:collapse}.table-scroll th,.table-scroll td{padding:13px 15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.9rem;line-height:1.55}.table-scroll th{background:#edf1f4;color:#18324a;font-size:.82rem}.table-scroll tr:last-child td{border-bottom:0}.reference-list,.faq-list{display:grid;gap:12px;padding:0;list-style:none}.reference-list li,.faq-list details{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.88)}.reference-list a{font-weight:780;color:#173d60;text-decoration:underline;text-underline-offset:3px}.reference-list p,.faq-list p{margin:8px 0 0;color:var(--muted);line-height:1.65}.faq-list summary{cursor:pointer;font-weight:780;color:#162938}.guide-review-date{margin:18px auto 0;max-width:var(--max);padding:0 20px;color:var(--muted);font-size:.88rem;text-align:center}
 .band .guide-review-date{color:#f2f5f7}
 .footer .brand small{color:#d5dde6}
+.inquiry-layout {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,54px)}
+.inquiry-layout a[href^="mailto:"],.inquiry-layout .notice-box a,.inquiry-layout a[href^="https://"] {text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.inquiry-layout .form-card {scroll-margin-top:96px}
+.inquiry-layout .form-card h2 {margin:0 0 20px}
+.inquiry-layout .field {min-width:0}
+.inquiry-layout .field > :is(input,textarea) {width:100%;min-width:0}
+.inquiry-layout .consent-row {display:flex;align-items:flex-start;gap:8px}
+.inquiry-layout .consent-row input {margin-top:.35em}
+.inquiry-layout [data-inquiry-status] {margin:0;overflow-wrap:anywhere}
+.inquiry-layout [data-inquiry-status]:empty {display:none}
+.inquiry-layout button:disabled {opacity:.65;cursor:default}
+.menu-btn {min-width:44px;min-height:44px}
+.lang-popover a[aria-current="page"] {font-weight:800}
 @media (max-width:980px){
-  .navlinks{display:none;position:absolute;left:20px;right:20px;top:70px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.menu-btn{display:block}
-  .hero-grid,.split,.detail-grid,.band-grid,.page-hero-grid,.media-grid{grid-template-columns:1fr}
+  .navlinks{display:none;position:absolute;left:20px;right:20px;top:70px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.navlinks.open{display:flex;max-height:calc(100dvh - 84px);overflow:auto}.menu-btn{display:block}
+  .hero-grid,.split,.detail-grid,.band-grid,.page-hero-grid,.media-grid,.inquiry-layout{grid-template-columns:minmax(0,1fr)}
   .process{grid-template-columns:1fr 1fr}.step{border-bottom:1px solid rgba(255,255,255,.14)}.grid-4{grid-template-columns:1fr 1fr}.grid-3,.gallery{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}.sticky{position:static}.trust-grid{grid-template-columns:repeat(3,1fr)}.icon-list,.kpi-strip{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .wrap{width:min(100% - 28px,var(--max))}.hero{padding-top:50px}.hero h1{font-size:3rem}.floating-card{position:static;margin-top:12px}.section{padding:70px 0}.section-head{display:block}.grid-2,.grid-3,.grid-4,.case-grid,.stat-row,.form-grid,.footer-grid,.process,.trust-grid,.gallery,.icon-list,.kpi-strip{grid-template-columns:1fr}.step{border-right:0}.band{padding:44px 0}.page-hero{padding-top:54px}.case-full{padding:24px}.case-full header{display:block}.field.full{grid-column:auto}
+  .wrap{width:min(100% - 28px,var(--max))}.hero{padding-top:50px}.hero h1{font-size:3rem}.floating-card{position:static;margin-top:12px}.section{padding:70px 0}.section-head{display:block}.grid-2,.grid-3,.grid-4,.case-grid,.stat-row,.form-grid,.footer-grid,.process,.trust-grid,.gallery,.icon-list,.kpi-strip{grid-template-columns:1fr}.step{border-right:0}.band{padding:44px 0}.page-hero{padding-top:54px}.case-full{padding:24px}.case-full header{display:block}.field.full{grid-column:auto}.inquiry-layout .form-card{padding:20px}.page-hero h1,.hero h1,.locale-hero h1{overflow-wrap:anywhere}
 }

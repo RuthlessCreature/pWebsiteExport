@@ -70,6 +70,13 @@ def head(code,slug,title,desc,image,hub=False):
     return f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">{alternates(None if hub else slug)}<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta property="og:type" content="{"website" if hub else "article"}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{image}"><link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script><script type="application/ld+json">{data}</script>'
 
 def build_pages(cases):
+    detail_labels = {
+        "zh": ("详细案例（英文）", "查看中文采购情境示例"),
+        "ja": ("詳細ケース（英語）", "日本語の調達シナリオを見る"),
+        "ru": ("Подробные сценарии (на английском)", "Смотреть сценарии на русском"),
+        "es": ("Escenarios detallados (en inglés)", "Ver escenarios en español"),
+        "pt": ("Cenários detalhados (em inglês)", "Ver cenários em português"),
+    }
     for code,l in LOCALES.items():
         cards=[]
         for slug in PRIORITY:
@@ -82,12 +89,13 @@ def build_pages(cases):
             en=EN[slug]; t=load_locale(code,slug); image=f'{BASE}/assets/photos/{en["image"]}'
             sections=''.join(f'<section class="service-row"><div class="n">{i:02d}</div><div><h2>{esc(s["h"])}</h2><p>{esc(s["p"])}</p></div></section>' for i,s in enumerate(t['sections'],1))
             checklist=''.join(f'<li>{esc(x)}</li>' for x in t['checklist'])
+            english_cases, local_cases = detail_labels[code]
             related=[]
             for cid in en['cases']:
                 c=cases.get(cid)
                 if not c: continue
-                cs=f'{c["n"]}-{slugify(c["title"])}'; related.append(f'<article class="case-preview"><img src="/assets/photos/{esc(c["photo"])}" alt="{esc(c["industry"])}" loading="lazy" decoding="async"><div class="case-preview-copy"><div class="meta">{esc(c["industry"])} · {esc(c["market"])}</div><h3><a href="/case-studies/{cs}/">{esc(c["title"])}</a></h3><p>{esc(c["result"])}</p></div></article>')
-            body=f'<article><section class="page-hero"><div class="wrap page-hero-grid"><div><div class="eyebrow">{esc(l["eyebrow"])}</div><h1 class="display">{esc(t["h1"])}</h1><p>{esc(t["intro"])}</p>{lang_switch(slug)}<div class="hero-actions"><a class="btn primary" href="/{en["service"]}/">{esc(l["service"])}</a><a class="btn light" href="/contact/">{esc(l["contact"])}</a></div></div><div><img src="/assets/photos/{esc(en["image"])}" alt="{esc(t["title"])}" loading="eager" fetchpriority="high" decoding="async"></div></div></section><section class="section"><div class="wrap detail-grid"><aside class="sticky"><div class="eyebrow">{esc(l["control"])}</div><p>{esc(l["control_intro"])}</p><div class="card"><h3>{esc(l["check"])}</h3><ul>{checklist}</ul></div></aside><div>{sections}</div></div></section><section class="section dark"><div class="wrap"><div class="section-head"><div><div class="eyebrow">{esc(l["cases"])}</div></div></div><div class="case-preview-grid">{"".join(related)}</div></div></section><section class="band"><div class="wrap band-grid"><h2 class="display">{esc(l["apply"])}</h2><div><a class="btn ghost" href="/contact/">{esc(l["contact"])}</a></div></div></section></article>'
+                cs=f'{c["n"]}-{slugify(c["title"])}'; related.append(f'<article class="case-preview"><img src="/assets/photos/{esc(c["photo"])}" alt="" loading="lazy" decoding="async"><div class="case-preview-copy" lang="en"><div class="meta">{esc(c["industry"])} · {esc(c["market"])}</div><h3><a href="/case-studies/{cs}/" hreflang="en">{esc(c["title"])}</a></h3><p>{esc(c["result"])}</p></div></article>')
+            body=f'<article><section class="page-hero"><div class="wrap page-hero-grid"><div><div class="eyebrow">{esc(l["eyebrow"])}</div><h1 class="display">{esc(t["h1"])}</h1><p>{esc(t["intro"])}</p>{lang_switch(slug)}<div class="hero-actions"><a class="btn primary" href="/{en["service"]}/">{esc(l["service"])}</a><a class="btn light" href="/contact/">{esc(l["contact"])}</a></div></div><div><img src="/assets/photos/{esc(en["image"])}" alt="{esc(t["title"])}" loading="eager" fetchpriority="high" decoding="async"></div></div></section><section class="section"><div class="wrap detail-grid"><aside class="sticky"><div class="eyebrow">{esc(l["control"])}</div><p>{esc(l["control_intro"])}</p><div class="card"><h3>{esc(l["check"])}</h3><ul>{checklist}</ul></div></aside><div>{sections}</div></div></section><section class="section dark"><div class="wrap"><div class="section-head"><div><div class="eyebrow">{esc(english_cases)}</div><a class="btn ghost" href="/{code}/cases/">{esc(local_cases)} →</a></div></div><div class="case-preview-grid">{"".join(related)}</div></div></section><section class="band"><div class="wrap band-grid"><h2 class="display">{esc(l["apply"])}</h2><div><a class="btn ghost" href="/contact/">{esc(l["contact"])}</a></div></div></section></article>'
             gd=d/slug; gd.mkdir(parents=True,exist_ok=True)
             url=f'{BASE}/{code}/resources/guides/{slug}/'
             (gd/'index.html').write_text(f'<!doctype html><html lang="{l["lang"]}"><head>{head(code,slug,t["title"]+" | Pomerol International",t["description"],image)}</head><body>{nav(code)}<main>{body}</main>{footer(code)}</body></html>',encoding='utf-8')

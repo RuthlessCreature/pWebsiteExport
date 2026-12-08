@@ -40,14 +40,17 @@ async function handleInquiry(request, env, url) {
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
   if (!sameSiteRequest(request, url)) return json({ error: 'forbidden' }, 403);
 
+  // Allow every localized field at its maximum size, including UTF-8 text and JSON escapes.
+  const maxBodyBytes = 36000;
   const length = Number(request.headers.get('content-length') || 0);
-  if (length > 12000) return json({ error: 'payload_too_large' }, 413);
+  if (length > maxBodyBytes) return json({ error: 'payload_too_large' }, 413);
 
   let rawBody;
   try { rawBody = await request.text(); } catch { return json({ error: 'invalid_json' }, 400); }
-  if (new TextEncoder().encode(rawBody).byteLength > 12000) return json({ error: 'payload_too_large' }, 413);
+  if (new TextEncoder().encode(rawBody).byteLength > maxBodyBytes) return json({ error: 'payload_too_large' }, 413);
   let body;
   try { body = JSON.parse(rawBody); } catch { return json({ error: 'invalid_json' }, 400); }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'invalid_json' }, 400);
   const field = (key, max = 1200) => clean(body[key], max).trim();
   if (field('website', 200)) return json({ success: true });
 
